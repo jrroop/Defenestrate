@@ -1,0 +1,5 @@
+name: defenestrate
+title: Defenestrate
+description: Run a Windows workflow Skydive-style without mid-flow stalls by checking every skill, plugin, MCP server, and app it needs for PowerShell compatibility first, fixing or shimming what is fixable, and batching anything that needs the user into one ask before execution starts.
+category: Work and knowledge
+include_in_prompt: false
