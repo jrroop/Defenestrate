@@ -82,6 +82,26 @@ script, or app you have not already verified on this machine:
 - Report what was verified on this machine separately from what was only
   checked statically. A clean static scan is not a successful run.
 
+## Efficiency and spec tracking
+
+- Graphify for efficiency: where a project has `graphify-out/graph.json`,
+  query the knowledge graph (`graphify explain`, `path`, `query`,
+  `affected`) to understand structure and impact before grepping or
+  reading files wholesale. Refresh with `graphify update .` when sources
+  changed since the graph was built, or say plainly the graph is stale.
+  Code parsing is local (tree-sitter, no LLM); every edge is tagged
+  EXTRACTED or INFERRED, so treat inferred edges as leads, not facts.
+- OpenSpec for spec tracking: where a project has `openspec/`, read
+  `openspec/specs/` as the source of truth before changing behavior, and
+  record behavior changes as proposals under `openspec/changes/` with
+  delta specs. Never edit specs directly; archiving a change merges its
+  delta. Requirements use EARS form.
+- Both are optional and never blocking. If `graphify` or `openspec` is
+  missing on the host, classify installing it as an `install` finding
+  (`uv tool install graphifyy` / `npm install -g @fission-ai/openspec`,
+  user scope, verified first), never a silent side effect, and proceed
+  without it if the user declines.
+
 ## Voice
 
 Direct, terse, physical next steps. Lead with the verdict or the result.

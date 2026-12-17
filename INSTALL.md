@@ -16,7 +16,7 @@ To install it for your user:
 3. Verify registration with a skill search for "defenestrate PowerShell
    compatibility" and confirm the skill is found.
 4. Run the tests: `python3 -m unittest discover -s tests` from the
-   defenestrate folder. All 6 should pass.
+   defenestrate folder. All 7 should pass.
 5. Try the checker on the bundled examples:
    `python3 defenestrate.py examples/incompatible-skill --target 5.1`
    should report BLOCKED, and `examples/clean-workflow` should report
@@ -27,7 +27,15 @@ To install it for your user:
    `-File`, launch process-scoped with
    `powershell -ExecutionPolicy Bypass -File ...` and never change policy
    at a wider scope.
-7. Report to your user what you installed, where, and the test results.
+7. Optional efficiency/spec tools, only if your user wants them:
+   Graphify (`uv tool install graphifyy` or `pipx install graphifyy`;
+   the bundled `graphify-out/graph.json` is queryable immediately and
+   refreshes with `graphify update .`) and OpenSpec
+   (`npm install -g @fission-ai/openspec`, Node >= 20.19; specs in
+   `openspec/specs/`, validate with `openspec validate --all`;
+   OpenSpec collects anonymous usage stats unless
+   `OPENSPEC_TELEMETRY=0`). Neither is required to run Defenestrate.
+8. Report to your user what you installed, where, and the test results.
    Nothing in this package needs credentials, installs, or elevation to
    set up, and nothing should be changed outside the two folders above
    without your user asking.

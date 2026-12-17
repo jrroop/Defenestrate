@@ -42,7 +42,19 @@ WINGET_CANDIDATES = {
     "pwsh": "Microsoft.PowerShell",
     "docker": "Docker.DockerDesktop",
 }
-KNOWN_TOOLS = sorted(WINGET_CANDIDATES) + ["curl", "wget", "tar", "ssh", "scp"]
+# Optional efficiency/spec tools. Never runtime dependencies: if absent,
+# preflight reports them as install findings and execution proceeds.
+OPTIONAL_TOOLS = {
+    "graphify": "knowledge graph of the codebase; install user-scope with "
+                "`uv tool install graphifyy` (PyPI name has a double y) or "
+                "`pipx install graphifyy`, then query graphify-out/graph.json "
+                "instead of grepping",
+    "openspec": "spec-driven development; install user-scope with "
+                "`npm install -g @fission-ai/openspec` (Node >= 20.19), "
+                "specs live in openspec/specs/, changes in openspec/changes/",
+}
+KNOWN_TOOLS = sorted(WINGET_CANDIDATES) + sorted(OPTIONAL_TOOLS) + \
+    ["curl", "wget", "tar", "ssh", "scp"]
 
 
 @dataclass
@@ -409,10 +421,27 @@ def render_plan(root, target, findings, tools, n_files, verdict_name):
         lines += ["## Tool availability (verify on the target machine)", ""]
         for t in tools:
             wid = WINGET_CANDIDATES.get(t)
-            lines.append(f"- `{t}`" + (f": candidate winget ID `{wid}`, verify with "
-                                        f"`winget search --id {wid} --exact` before installing."
-                                        if wid else ": ships with Windows, check it is the real .exe and not an alias."))
+            if wid:
+                lines.append(f"- `{t}`: candidate winget ID `{wid}`, verify with "
+                             f"`winget search --id {wid} --exact` before installing.")
+            elif t in OPTIONAL_TOOLS:
+                lines.append(f"- `{t}` (optional): {OPTIONAL_TOOLS[t]}.")
+            else:
+                lines.append(f"- `{t}`: ships with Windows, check it is the real .exe and not an alias.")
         lines.append("")
+    # Efficiency/spec context already in the project, if any.
+    root_path = Path(root)
+    context = []
+    if (root_path / "graphify-out" / "graph.json").is_file():
+        context.append("- Graphify graph present (`graphify-out/graph.json`): query it "
+                       "(`graphify explain/path/query`) before grepping; refresh with "
+                       "`graphify update .` if sources changed since it was built.")
+    if (root_path / "openspec" / "specs").is_dir():
+        context.append("- OpenSpec present (`openspec/specs/` is the source of truth): "
+                       "read specs before changing behavior; record changes as "
+                       "proposals under `openspec/changes/`, never edit specs directly.")
+    if context:
+        lines += ["## Efficiency and spec tracking", ""] + context + [""]
     stops = [f for f in findings if f.fix == "stop"]
     if stops:
         lines += ["## The one batched ask (everything that needs the user)", ""]

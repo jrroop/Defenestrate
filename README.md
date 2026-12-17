@@ -37,7 +37,20 @@ Then it runs uninterrupted.
   an MCP config. Preflight verdict: BLOCKED, with the two stop items
   batched and the other 24 findings handled before the run.
 - `examples/clean-workflow/` is a 5.1-clean workflow. Verdict: COMPATIBLE.
-- `tests/` covers the checker. `evidence/` holds the example run output.
+- `tests/` covers the checker.
+- `openspec/` is spec tracking (OpenSpec, schema: spec-driven):
+  `openspec/specs/` is the source of truth for behavior, written in EARS
+  form; `openspec/changes/` holds reviewable change proposals with delta
+  specs. Install the CLI with `npm install -g @fission-ai/openspec`
+  (Node >= 20.19); `openspec validate --all` checks the specs.
+- `graphify-out/` is a Graphify knowledge graph of this repo
+  (`graph.json`, `GRAPH_REPORT.md`, `graph.html`): query it instead of
+  grepping (`graphify explain "defenestrate.py"`). Refresh after code
+  changes with `graphify update .`. Install with
+  `uv tool install graphifyy` (PyPI name has a double y) or
+  `pipx install graphifyy`. Code parsing is local; no LLM, no uploads.
+- Neither tool is a runtime dependency. The checker reports both as
+  optional installs and preflight proceeds without them.
 
 ## Status, honestly
 

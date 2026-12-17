@@ -1,0 +1,22 @@
+schema: spec-driven
+
+context: |
+  Defenestrate is a Windows-native agent: it preflights skills, plugins,
+  MCP servers, scripts, and apps for PowerShell compatibility before
+  execution, fixes what it safely can, and batches everything else into
+  one ask up front.
+  Target Windows PowerShell 5.1 by default; pwsh 7 only when the
+  workflow requires it.
+  Security lines never move for flow: execution policy is
+  -Scope Process only, no download-and-execute, no self-elevation, no
+  Defender/SmartScreen changes, no credential handling.
+  Requirements use EARS form (WHEN/WHILE/IF/WHERE ... THE SYSTEM SHALL).
+  A check enforces anything that must not slip; prose alone is not a
+  control. "Done" needs evidence: commands, exit codes, hashes.
+
+rules:
+  proposal:
+    - State what is out of scope
+    - Name the verdict/exit-code impact, if any
+  tasks:
+    - Every task ends with a verifiable check

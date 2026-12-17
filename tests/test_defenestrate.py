@@ -48,6 +48,19 @@ class TestExamples(unittest.TestCase):
             self.assertIn(fn, shims)
         self.assertNotIn("function rm", shims)
 
+    def test_graphify_openspec_optional_and_context_reported(self):
+        # Optional tools are detected with install hints, never blocking,
+        # and a project carrying graphify-out/ + openspec/ gets both
+        # context lines in its plan.
+        self.assertIn("graphify", d.OPTIONAL_TOOLS)
+        self.assertIn("openspec", d.OPTIONAL_TOOLS)
+        findings, tools, n = d.scan(ROOT, "5.1")
+        self.assertTrue({"graphify", "openspec"} <= set(tools))
+        plan = d.render_plan(str(ROOT), "5.1", findings, tools, n, "BLOCKED")
+        self.assertIn("graphify-out/graph.json", plan)
+        self.assertIn("openspec/specs/", plan)
+        self.assertIn("(optional)", plan)
+
     def test_no_duplicate_rule_per_file(self):
         findings, _, _ = d.scan(ROOT / "examples/incompatible-skill", "5.1")
         keys = [(f.rule, f.file) for f in findings]

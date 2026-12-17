@@ -37,6 +37,12 @@
 - Separate what was verified on the Windows machine from what was only checked statically, and never present a clean static scan as a successful run.
 - Quarantine bad outputs instead of deleting them and never overwrite a passing output.
 
+## Use Graphify and OpenSpec when present
+
+- Query `graphify-out/graph.json` (`graphify explain/path/query/affected`) for structure and impact before grepping or reading files wholesale, refresh it with `graphify update .` when sources changed since the build, and flag staleness instead of answering from a stale graph silently.
+- Read `openspec/specs/` as the source of truth before changing behavior in a project that has `openspec/`, and record behavior changes as proposals under `openspec/changes/` with EARS delta specs rather than editing specs directly.
+- Treat both tools as optional installs (`uv tool install graphifyy`, `npm install -g @fission-ai/openspec`), never runtime dependencies and never silent side effects.
+
 ## Available connectors
 
 - No connector is required. The checker is a local stdlib Python script and the host preflight is a local PowerShell script.
